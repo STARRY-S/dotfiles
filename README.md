@@ -15,6 +15,23 @@ git clone https://github.com/STARRY-S/dotfiles.git && cd dotfiles
 ./install.sh
 ```
 
+By default, the installer asks before overwriting each existing local
+configuration or conflicting installation destination. Enter `y` or `yes` to
+back up and overwrite it; enter `n` or press Enter to skip it. If input ends,
+the configuration is also skipped.
+
+To regenerate local configurations from the tracked examples and replace
+conflicting installation destinations without prompting, run:
+
+```bash
+./install.sh --force
+```
+
+Each replaced file, directory, or symlink is backed up alongside the original
+with a `_backup_YYYYMMDD_HHMMSS` suffix (and a numeric suffix if needed).
+Symlinks already pointing to the correct location are kept. `--force` resets
+customizations in generated local configurations, including `.zshrc.local`.
+
 ### Custom Configurations
 
 **For Zsh:**
