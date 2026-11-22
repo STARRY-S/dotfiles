@@ -49,9 +49,10 @@ It stores Bazel outputs in `~/Library/Caches/bazel`.
 The installer links `xremap/config.yml` to `~/.config/xremap/config.yml` on Linux to provide macOS-style keybindings on GNOME Wayland.
 
 - `Ctrl` keeps Cocoa/Emacs cursor movement and editing in GUI applications while remaining native in terminals and Emacs.
-- `Alt` acts as `Command` for clipboard, tab, window, and application shortcuts (`Alt+Tab` and `Alt+\`` stay native).
-- `Super` acts as `Option` when held (word navigation, line movement, and `Option+Command` combos) and opens GNOME Overview when tapped.
-- For editors with integrated terminals (VS Code, Cursor, VSCodium), add the `isLinux`-guarded entries from `xremap/vscode-keybindings.jsonc` to your VS Code `keybindings.json`, since Wayland only exposes the top-level window class rather than inner editor vs. terminal focus.
+- `Alt` acts as `Command` for clipboard, tab, window, application shortcuts, and `Alt+Click` -> `Ctrl+Click` outside code editors (`Alt+Tab` and `Alt+\`` stay native).
+- `Super` acts as `Option` when held (word navigation, line movement, `Option+Command` combos, and `Option+Click` in code editors) and opens GNOME Overview when tapped.
+- Pass `--mouse` when starting `xremap` (e.g., `xremap --watch --mouse ~/.config/xremap/config.yml`) so standalone mice receive the `Alt+Click` and `Option+Click` remappings.
+- For editors with integrated terminals (VS Code, Cursor, VSCodium), add the `isLinux`-guarded entries from `xremap/vscode-keybindings.jsonc` to your VS Code `keybindings.json`, and set `"editor.multiCursorModifier": "ctrlCmd"` and `"workbench.list.multiSelectModifier": "alt"` in `settings.json` (plus add both to `"settingsSync.ignoredSettings"` if syncing with macOS) so `Alt+Hover` and `Alt+Click` natively trigger Go to Definition, terminal links, and file/list multi-selection while `Super(held)+Click` adds multi-cursors.
 
 Validate and reload the configuration after editing:
 

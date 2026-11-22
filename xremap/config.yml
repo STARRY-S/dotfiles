@@ -236,6 +236,46 @@ keymap:
       C-o: C-Shift-Alt-o
       Alt-BackSpace: C-Shift-Alt-BackSpace
       Alt-Delete: C-Shift-Alt-Delete
+      # Keep Alt+Click native for VS Code (`editor.multiCursorModifier: "ctrlCmd"` enables
+      # Alt+Hover pointer/underline and Alt+Click Go to Definition); map Option+Click to multi-cursor
+      # with a short delay so Wayland/Mutter latches Ctrl before the click.
+      F23-BTN_LEFT:
+        - press: Ctrl_L
+        - sleep: 20
+        - press: BTN_LEFT
+        - sleep: 20
+        - release: BTN_LEFT
+        - sleep: 20
+        - release: Ctrl_L
+
+  - name: macOS Command+Click for non-code-editor apps
+    application:
+      not: *code_editors
+    exact_match: true
+    remap:
+      # Browser new tab, terminal URL click, and Nautilus file multi-select (requires `xremap --mouse`).
+      # Explicit delays ensure GNOME Wayland (Mutter/GTK4) latches Ctrl across the click without
+      # adding global keypress_delay_ms latency to keyboard typing.
+      Alt_L-BTN_LEFT:
+        - release: Alt_L
+        - press: Ctrl_L
+        - sleep: 20
+        - press: BTN_LEFT
+        - sleep: 20
+        - release: BTN_LEFT
+        - sleep: 20
+        - release: Ctrl_L
+        - press: Alt_L
+      Alt_R-BTN_LEFT:
+        - release: Alt_R
+        - press: Ctrl_L
+        - sleep: 20
+        - press: BTN_LEFT
+        - sleep: 20
+        - release: BTN_LEFT
+        - sleep: 20
+        - release: Ctrl_L
+        - press: Alt_R
 
   - name: macOS navigation, Option editing, and Cocoa Ctrl cursor bindings for GUI apps
     application:
