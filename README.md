@@ -48,9 +48,10 @@ It stores Bazel outputs in `~/Library/Caches/bazel`.
 **For xremap on Linux:**
 The installer links `xremap/config.yml` to `~/.config/xremap/config.yml` on Linux to provide macOS-style keybindings on GNOME Wayland.
 
-- `Ctrl` keeps Cocoa/Emacs cursor movement and editing in GUI applications while remaining native in terminals and Emacs.
+- `Ctrl` keeps Cocoa/Emacs cursor movement and editing in GUI applications while remaining native in terminals and Emacs; `Ctrl+Arrows` (and `Ctrl+Super+Arrows`) trigger GNOME window tiling/maximize/restore, and `Ctrl+Shift+Arrows` moves windows across monitors.
 - `Alt` acts as `Command` for clipboard, tab, window, application shortcuts, and `Alt+Click` -> `Ctrl+Click` outside code editors (`Alt+Tab` and `Alt+\`` stay native).
-- `Super` acts as `Option` when held (word navigation, line movement, `Option+Command` combos, and `Option+Click` in code editors) and opens GNOME Overview when tapped.
+- `Super` acts as `Option` when held (word navigation, line movement, `Option+Command` combos, and `Option+Click` in code editors) and opens GNOME Overview when tapped; non-conflicting GNOME `Super` shortcuts (`Super+PageUp/PageDown/Home/End`, `Super+L/A/S/V/M/N/P`, `Super+1..9`) are passed through.
+- `CapsLock` acts as `Esc` (`Shift+CapsLock` toggles `CapsLock`); on the 68-key keyboard (`RONGYUAN 2.4G Wireless Device`), top-left `Esc` is restored to `` ` / ~ `` (`Grave`) while the top-right `~` key stays untouched (update `compact_keyboards` via `xremap --list-devices` if connecting over USB or Bluetooth).
 - Pass `--mouse` when starting `xremap` (e.g., `xremap --watch --mouse ~/.config/xremap/config.yml`) so standalone mice receive the `Alt+Click` and `Option+Click` remappings.
 - For editors with integrated terminals (VS Code, Cursor, VSCodium), add the `isLinux`-guarded entries from `xremap/vscode-keybindings.jsonc` to your VS Code `keybindings.json`, and set `"editor.multiCursorModifier": "ctrlCmd"` and `"workbench.list.multiSelectModifier": "alt"` in `settings.json` (plus add both to `"settingsSync.ignoredSettings"` if syncing with macOS) so `Alt+Hover` and `Alt+Click` natively trigger Go to Definition, terminal links, and file/list multi-selection while `Super(held)+Click` adds multi-cursors.
 
@@ -59,6 +60,16 @@ Validate and reload the configuration after editing:
 ```bash
 xremap --validate-config ~/.config/xremap/config.yml
 systemctl --user restart xremap
+```
+
+**For Magic Trackpad on GNOME (Linux):**
+GNOME 51+ supports custom libinput pointer acceleration curves. Use `trackpad/macos-trackpad.py` to apply a smooth 64-point macOS-style acceleration curve on top of `/etc/libinput/local-overrides.quirks` (and install the lightweight GNOME Shell scroll shim once, since Mutter 51 does not yet pass `scroll-speed` under `'custom'`):
+
+```bash
+./trackpad/build.sh                # Compile & enable scroll-speed shim (re-login once)
+./trackpad/macos-trackpad.py apply # Apply macOS-like curve (backs up original settings)
+./trackpad/macos-trackpad.py tune  # Interactive live tuning and A/B comparison
+./trackpad/macos-trackpad.py reset # Restore original GNOME default acceleration
 ```
 
 ### License

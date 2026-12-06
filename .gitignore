@@ -18,3 +18,7 @@ gitconfig/.gitconfig-work
 
 # Bazel
 bazel/.bazelrc
+
+# Python bytecode
+__pycache__/
+*.py[cod]
