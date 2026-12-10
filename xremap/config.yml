@@ -5,6 +5,8 @@
 #   Alt (L/R)     -> Command (clipboard, tabs, app shortcuts; native Alt+Tab / Alt+`)
 #   Super (held)  -> Option  (word navigation, editing, Option+Command combos via F23)
 #   Super (tap)   -> GNOME Overview (Spotlight / Mission Control)
+#   CapsLock      -> Grave (` / ~; Super+CapsLock toggles real CapsLock)
+#   Mac-mode KVM  -> Swaps Super <-> Alt so hardware Mac mode matches the above layout
 
 # Treat held Super as an internal virtual modifier to avoid GNOME Super+* shortcut conflicts.
 virtual_modifiers:
@@ -105,22 +107,35 @@ shared:
     - Firefox
     - org.mozilla.firefox
 
-  # Compact 68-key keyboards where top-left Esc should act as Grave (` / ~).
-  # Check `xremap --list-devices` and add the device name here if connecting via USB or Bluetooth.
-  compact_keyboards: &compact_keyboards
+  # Keyboards kept in hardware Mac mode (e.g., shared via KVM with macOS),
+  # where physical Command sends Super and physical Option sends Alt.
+  mac_mode_keyboards: &mac_mode_keyboards
     - RONGYUAN 2.4G Wireless Device
-    - USB Optical Mouse Gaming Keyboard
 
 modmap:
-  - name: 68-key keyboard restores top-left Esc to Grave (` / ~)
-    device:
-      only: *compact_keyboards
+  - name: Global CapsLock -> Grave (` / ~)
     remap:
-      Esc: Grave
+      CapsLock: Grave
 
-  - name: Global CapsLock -> Esc and Super -> Option (held) / GNOME Overview (tap)
+  - name: Mac-mode KVM keyboard swaps Super <-> Alt into logical Command/Option
+    device:
+      only: *mac_mode_keyboards
     remap:
-      CapsLock: Esc
+      Super_L: Alt_L
+      Super_R: Alt_R
+      Alt_L:
+        held: F23
+        alone: Super_L
+        alone_timeout_millis: 200
+      Alt_R:
+        held: F23
+        alone: Super_R
+        alone_timeout_millis: 200
+
+  - name: PC-mode keyboards map Super -> Option (held) / GNOME Overview (tap)
+    device:
+      not: *mac_mode_keyboards
+    remap:
       Super_L:
         held: F23
         alone: Super_L
@@ -134,8 +149,8 @@ keymap:
   - name: Global macOS system and window management shortcuts
     exact_match: true
     remap:
-      # Shift+CapsLock (arrives as Shift-Esc after modmap) toggles real CapsLock
-      Shift-Esc: CapsLock
+      # Super+CapsLock (Option+CapsLock on Mac-mode keyboards; arrives as F23-Grave after modmap) toggles real CapsLock
+      F23-Grave: CapsLock
 
       # Spotlight -> GNOME Overview search (overrides GNOME Alt+Space window menu)
       Alt-Space: Super_L
