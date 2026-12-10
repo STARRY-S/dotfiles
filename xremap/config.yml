@@ -109,6 +109,7 @@ shared:
   # Check `xremap --list-devices` and add the device name here if connecting via USB or Bluetooth.
   compact_keyboards: &compact_keyboards
     - RONGYUAN 2.4G Wireless Device
+    - USB Optical Mouse Gaming Keyboard
 
 modmap:
   - name: 68-key keyboard restores top-left Esc to Grave (` / ~)
