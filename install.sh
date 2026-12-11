@@ -113,6 +113,14 @@ if [[ "$(uname -s)" == "Darwin" ]]; then
         sed "s|@HOME@|${HOME}|g" "bazel/.bazelrc.example" > "bazel/.bazelrc"
     fi
     link_config "bazel/.bazelrc" "${HOME}/.bazelrc"
+
+    # Copy into ~/.config/karabiner instead of symlinking into the repo
+    mkdir -p "${HOME}/.config/karabiner/assets/complex_modifications"
+    cp "karabiner/assets/complex_modifications/capslock_to_grave.json" \
+        "${HOME}/.config/karabiner/assets/complex_modifications/capslock_to_grave.json"
+    if prepare_config "${HOME}/.config/karabiner/karabiner.json"; then
+        cp "karabiner/karabiner.example.json" "${HOME}/.config/karabiner/karabiner.json"
+    fi
 fi
 
 if prepare_config "gitconfig/.gitconfig"; then

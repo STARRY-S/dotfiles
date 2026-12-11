@@ -62,6 +62,13 @@ local proxy = "http://127.0.0.1:8080"
 The installer creates `bazel/.bazelrc` from the tracked example file.
 It stores Bazel outputs in `~/Library/Caches/bazel`.
 
+**For Karabiner-Elements on macOS:**
+The installer copies `karabiner/karabiner.example.json` to `~/.config/karabiner/karabiner.json` and installs the standalone rule into `~/.config/karabiner/assets/complex_modifications/capslock_to_grave.json` (copied rather than symlinked).
+
+- `CapsLock` outputs `` ` `` (`grave_accent_and_tilde`), `Shift+CapsLock` outputs `~`, `Command+CapsLock` keeps `` Command+` ``, and `Option+CapsLock` toggles real `CapsLock` (matching the Linux `xremap` layout).
+- Open `Karabiner-Elements.app` to activate or reload the configuration, and ensure **Modify events** is enabled for your keyboards under **Devices**.
+- When Chinese/CJK input sources are enabled on macOS, disable **System Settings -> Keyboard -> Text Input -> Input Sources -> Edit -> Use the Caps Lock key to switch to and from ABC** (or run `defaults write -g TISRomanSwitchState -int 0`) so `Option+CapsLock` toggles Caps Lock instead of switching input sources.
+
 **For xremap on Linux:**
 The installer links `xremap/config.yml` to `~/.config/xremap/config.yml` on Linux to provide macOS-style keybindings on GNOME Wayland.
 
