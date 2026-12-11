@@ -22,3 +22,6 @@ bazel/.bazelrc
 # Python bytecode
 __pycache__/
 *.py[cod]
+
+# Backup files created by install.sh
+*_backup_[0-9]*
