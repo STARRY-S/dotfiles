@@ -4,7 +4,7 @@
 add_newline = false
 
 format = """
-[\\[](white)\
+\\[\
 $username\
 $hostname\
 $directory\
@@ -12,7 +12,7 @@ $git_branch\
 $git_status\
 $jobs\
 $status\
-[\\]](white) \
+\\] \
 $character"""
 
 right_format = "$battery"
@@ -67,15 +67,15 @@ style = "bold red"
 format = ":[$status]($style)"
 
 [character]
-success_symbol = "[%](white)"
+success_symbol = "%"
 error_symbol = "[%](bold red)"
-vimcmd_symbol = "[%](bold white)"
+vimcmd_symbol = "[%](bold)"
 
 [battery]
 full_symbol = ""
 charging_symbol = ""
 discharging_symbol = ""
-format = "[\\[](white)[$percentage]($style)[\\]](white)"
+format = "\\[[$percentage]($style)\\]"
 [[battery.display]]
 threshold = 95
 style = "green"
